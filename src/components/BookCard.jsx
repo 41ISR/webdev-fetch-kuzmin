@@ -1,8 +1,13 @@
 import { Link } from "react-router-dom"
+// "/works/OL123123".slice(6, str.length)
+// "/works/OL123123".split("/") // ["", "works", "OL123123"]
+// 
+// /book/OL123123
 
-const BookCard = ({ author_name, title, first_publish_year, cover_i }) => {
+const BookCard = ({ author_name, title, first_publish_year, cover_i, book_key }) => {
+    
     return (
-        <Link className="book-card" to={`/book`}>
+        <Link className="book-card" to={`/book/${book_key.split('/')[2]}`}>
             <div className="book-image">
                 <img
                     src={ `https://covers.openlibrary.org/b/id/${cover_i}-L.jpg` }
